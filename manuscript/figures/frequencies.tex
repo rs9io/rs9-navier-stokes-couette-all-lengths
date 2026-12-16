@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=440bp,paperheight=194bp,margin=0bp]{geometry}
+\usepackage{tikz}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{172E38}
+\definecolor{good}{HTML}{006644}
+\definecolor{extra}{HTML}{884619}
+\definecolor{bandshade}{HTML}{FCEBD1}
+\definecolor{guide}{HTML}{90A6A7}
+\begin{document}
+\noindent\begin{tikzpicture}[x=1bp,y=1bp,font=\footnotesize,text=ink,inner sep=0pt,outer sep=0pt]
+\path[use as bounding box] (0,0) rectangle (439,193);
+\begin{scope}[shift={(76,0)},x=43bp,y=1bp]
+\fill[bandshade] (2.447917,36) rectangle (5.580752,161);
+\foreach \k/\lab in {2.447917/k_-,5.580752/k_+} {
+  \draw[extra,line width=.6bp,dashed] (\k,36) -- (\k,161);
+  \node[text=extra] at (\k,170) {$\lab$};
+}
+\node[text=extra] at (4.014,184) {Initial growth possible};
+\foreach \y/\lab in {148/1,123/1.659,98/2\pi,73/4\pi} {
+  \draw[guide,line width=.48bp] (0,\y) -- (8,\y);
+  \node[anchor=east] at (-.25,\y) {$L=\lab$};
+}
+\foreach \k/\y in {6.28319/148,7.57467/123,1/98,2/98,6/98,7/98,8/98,
+.5/73,1/73,1.5/73,2/73,6/73,6.5/73,7/73,7.5/73,8/73} {
+  \draw[ink,fill=white,line width=.9bp] (\k,\y) circle[radius=2.3bp];
+}
+\foreach \k/\y in {3.78733/123,3/98,4/98,5/98,2.5/73,3/73,3.5/73,4/73,4.5/73,5/73,5.5/73} {
+  \fill[extra] (\k,\y) circle[radius=2.8bp];
+}
+\node[anchor=east] at (-.25,48) {Infinite strip};
+\draw[good,line width=1.3bp] (0,48) -- (8,48);
+\draw[extra,line width=2.8bp] (2.447917,48) -- (5.580752,48);
+\draw[ink] (0,33) -- (8,33);
+\foreach \k in {0,...,8} {
+  \draw[ink] (\k,33) -- (\k,30);
+  \node at (\k,22) {$\k$};
+}
+\node at (4,6) {Positive streamwise wavenumber $k$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

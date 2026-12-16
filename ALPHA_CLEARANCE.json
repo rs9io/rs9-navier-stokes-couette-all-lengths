@@ -1,0 +1,32 @@
+{
+  "project": "rs9-navier-stokes-lengthfree",
+  "release_status": "SPLIT_TEASER_PRIVATE_CORE",
+  "current_commercial_value": "Mathematical statement and verification evidence for two-dimensional plane Couette flow at every streamwise period and on the infinite strip. No commercial performance claim.",
+  "buyer_classes": [
+    "Applied mathematics researchers",
+    "Computational fluid dynamics researchers"
+  ],
+  "one_more_experiment_unlock": "Other geometries would require separate proofs.",
+  "private_paths": [
+    "audit",
+    "DISCOVERY_REVIEW.private.json"
+  ],
+  "public_allowlist": [
+    "PRIORITY.md",
+    "README.md",
+    "SHA256SUMS",
+    "VERIFICATION.md",
+    "certificates/costs.csv",
+    "certificates/energy.py",
+    "certificates/model.py",
+    "certificates/profiles.json",
+    "certificates/sector.py",
+    "certificates/spectrum.py",
+    "certificates/windows.py",
+    "manuscript/figures/frequencies.pdf",
+    "manuscript/figures/frequencies.tex",
+    "manuscript/paper.pdf",
+    "manuscript/paper.tex",
+    "replay.py"
+  ]
+}

@@ -1,0 +1,1654 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.05in,bottom=1.05in,left=1.15in,right=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,hyperref}
+\definecolor{arxgreen}{HTML}{006644}
+\hypersetup{pdftitle={Proof that 2D Navier-Stokes Couette flow calms down at every channel length through Reynolds 202},pdfauthor={Dale Richards-Smith},colorlinks=true,linkcolor=arxgreen,citecolor=arxgreen,urlcolor=arxgreen}
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Rey}{\mathrm{Re}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\gradp}{\nabla^\perp}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cZ}{\mathcal Z}
+\emergencystretch=1.6em
+\raggedbottom
+\title{\Large\bfseries Proof that 2D Navier--Stokes Couette flow calms down\\ at every channel length through Reynolds 202}
+\author{Dale Richards-Smith\\[4pt]
+\small RS9 Systems \textperiodcentered\ \href{https://rs9.com.au}{rs9.com.au}\\[-1pt]
+\small\href{mailto:lab@rs9.com.au}{\texttt{lab@rs9.com.au}}}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove global exponential stability of two-dimensional plane Couette flow
+for every streamwise period and on the infinite strip, for $0<\Rey\le202$
+in full-gap units. The finite-energy velocity estimate is
+$\norm{u(t)}_2\le3e^{-t/20000}\norm{u(0)}_2$.
+The periodic problem allows arbitrary perturbation flux. On the strip we also
+prove exponential decay for arbitrary uniformly local energy data of zero flux.
+At $\Rey=202$ the number of independent directions of initial energy growth
+increases without bound with the period. We prove a corresponding lower bound on
+the number of linear observations in a continuous Lyapunov functional of energy,
+mean and observations. A local rational function of three filtered fields
+meets this bound in order of growth. A finite collection of rational matrix
+inequalities, with analytic estimates on both infinite tails, certifies the
+continuous frequency axis.
+\end{abstract}
+
+\begin{quote}\small
+\begin{center}\textbf{Plain-English Summary}\end{center}
+Two plates sliding past each other can feed energy into a disturbance in
+the fluid between them, and a longer channel leaves room for more waves to
+grow at first. A classical energy argument shows that disturbances die away
+at every channel length, but only up to Reynolds number about 177 (a measure
+of how fast the plates move compared with how sticky the fluid is); the
+stronger results we compare with covered chosen channel lengths or a limited
+range of them, and a 2018 computer study suggested decay at Reynolds number
+200 in channels shorter than about 2.28 heights, without a rigorous check.
+We prove that, up to Reynolds number 202, every disturbance with finite
+energy, however large, dies away at every channel length, including an
+infinitely long channel where the pattern need never repeat, and one finite
+set of exact computer checks, together with pen-and-paper estimates, settles
+all of these infinitely many cases at once. We also prove why length was the
+hard part: above Reynolds number about 177, a proof that follows a
+never-increasing score built from the energy, the average flow and a fixed
+number of measurements must fail in long enough channels, so our score
+measures along the whole channel and takes more measurements as the channel
+grows. The result is for two-dimensional flow only and stops at Reynolds
+number 202; whether the flow calms down at every speed is still open, and
+the Millennium Prize problem, which is about three-dimensional flow, is
+untouched.
+\end{quote}
+
+\section{Introduction}
+At a Reynolds number where a particular wave can gain energy from the
+shear, a short periodic channel might admit just that one growing
+wavenumber. Double the period and the original wave is still there.
+So are new waves between the original harmonics. The number of growing
+directions can be arbitrarily large, even with the Reynolds number held
+fixed. We seek an estimate independent of how many such waves fit, how
+they interact and where the initial energy is concentrated.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/frequencies.pdf}
+\caption{The same shear at $\Rey=202$ across different domains.
+Dots mark allowed positive wavenumbers through $8$. Filled dots admit
+initial energy growth. There are respectively $0,1,3,7$ such wavenumbers.
+On the strip one can form growing wave packets anywhere inside the
+shaded interval. Theorem~\ref{thm:decay} gives the same decay estimate
+in all five cases.}
+\label{fig:frequency}
+\end{figure}
+
+The energy method of Orr~\cite{Orr} gives the natural benchmark. In our
+units its unrestricted threshold is between $177.21418680183$ and
+$177.21418680184$ (Section~\ref{sec:energy}). Goulart and
+Chernyshenko~\cite{GC} developed polynomial Lyapunov functions with
+finite coordinates and an infinite remainder. Fuentes~\cite[Section 4,
+Figure 4.2 and Appendix E]{F18} reported numerical coverage at $200$
+for periods below $2.28$ and described the outstanding verification step.
+Fuentes, Goluskin and Chernyshenko~\cite{FGC} improved on energy at
+specific parameter pairs. Darrow, Carlson and Goluskin~\cite[Figure 4]{DCG}
+covered intervals in Reynolds number at computed periods, including a bound
+of $201.0$ at $L=1.659$. These works explain the importance of resolving
+the growing modes explicitly.
+
+At that same fixed period Zhang~\cite{Zhang} reports approximately
+$197.6390650$ and an open submission~\cite{Open} reports $522$.
+The author's companion calculation~\cite{Fixed} addresses selected
+periods. Here we ask how to cover \emph{every} period with one set of proof
+data. All proofs and data needed here are self-contained. We make no
+fixed-period record claim.
+
+Our construction keeps three measurements as functions of horizontal
+position. Two resolve positive frequencies and one measures low frequencies,
+including changes to the mean. At small amplitude a correlation of the two
+wave fields corrects the energy derivative. At large amplitude the
+correction uses the transfer of momentum into the low field. The transition
+depends on local values, so a disturbance concentrated far along a long
+channel cannot switch off the correction everywhere. An integral over
+sliding frequency windows factors the nonlinear interactions while keeping
+all pairs of input frequencies. The cost after integration in space is
+diagonal in frequency. This is the reason that one finite verification
+works on every lattice in Figure~\ref{fig:frequency} and on the continuum.
+
+For the infinite channel Chen, Li and Miao~\cite{CLM} study quantitative
+stability and viscosity-dependent transition thresholds, including long
+waves. Our amplitude is unrestricted throughout a bounded Reynolds range.
+The extension to infinite total energy belongs to the uniformly local
+setting studied by Zelik~\cite{Z} and in the correction by Anthony and
+Zelik~\cite{AZ}. We give a localization argument for the strict decay
+inequality, including a time derivative estimate for the streamfunction
+at no-slip walls.
+
+\section{Problem and results}\label{sec:result}
+Let $I=(-1/2,1/2)$ and $\Omega=X\times I$, where $X=\RR/L\mathbb Z$
+for any $L>0$ or $X=\RR$. The full gap and wall-speed difference are
+one. Write $\nu=1/\Rey>0$. Subtract $(y,0)$ from the total velocity.
+The real perturbation $u=(u_1,u_2)$ satisfies
+\begin{equation}\label{eq:NS}
+ u_t=\nu\Delta u-y\partial_xu-u_2 e_1-u\cdot\nabla u-\nabla p,
+ \qquad \nabla\cdot u=0,\qquad u|_{y=\pm1/2}=0.
+\end{equation}
+The pressure is periodic on the cylinder. In particular we impose
+no mean pressure gradient there and allow the section flux
+$\int_I u_1(x,y)\dd y$ to evolve. On the strip a finite-energy
+perturbation automatically has zero section flux.
+
+Write $\XX$ for horizontal integration, divided by $L$ only on the
+cylinder. All global spatial norms and inner products use this measure
+and $\dd y$. Let $\HH$ consist of $L^2$ velocities divergence free after
+extension by zero through the walls. This is the zero-normal-trace
+condition at the energy level. Put $\WW=\HH\cap H^1_0$ with periodicity
+understood in the first case. Write
+\[
+ E(u)=\tfrac12\norm{u}_2^2,\quad D(u)=\norm{\nabla u}_2^2,\qquad
+ Q_\nu(u)=-\nu D(u)-\XX\int_I u_1u_2\dd y.
+\]
+The energy identity is $E'=Q_\nu$. The velocity estimate is unchanged
+if ordinary total energy is used in the periodic case.
+
+\begin{theorem}[All lengths]\label{thm:decay}
+For $0<\Rey\le202$ and every $u(0)\in\HH$, the unique energy solution
+of~\eqref{eq:NS} on either domain satisfies
+\begin{equation}\label{eq:decay}
+ \norm{u(t)}_2\le 3e^{-(t-s)/20000}\norm{u(s)}_2,\qquad 0\le s\le t.
+\end{equation}
+Neither the prefactor nor the rate depends on the period, the initial
+energy or the Reynolds number in this range.
+\end{theorem}
+
+On the strip let $C_r(z)=(z-r,z+r)\times I$ and
+$\norm{u}_b=\sup_z\norm{u}_{L^2(C_1(z))}$. For the next theorem impose
+zero perturbation flux for all time. This fixes the flux in the weak
+problem, without an additional condition on the pressure at infinity.
+Use divergence-free data after zero extension, and solutions of
+\eqref{eq:NS} in the weak sense against compactly supported solenoidal
+tests, with the initial term. Require zero Sobolev wall traces for
+almost every time in the interval of definition and, on every bounded
+time interval $J$ in it,
+\begin{equation}\label{eq:class}
+ \sup_z\left(\mathop{\mathrm{ess\,sup}}_{t\in J}\norm{u(t)}_{L^2(C_1(z))}^2+
+ \int_J\norm{\nabla u(t)}_{L^2(C_1(z))}^2\dd t\right)<\infty .
+\end{equation}
+The solution has the same divergence and flux constraints as the datum.
+
+\begin{theorem}[Uniformly local energy]\label{thm:local}
+For $0<\Rey\le202$, every such zero-flux datum with finite
+$\norm{u(0)}_b$ has a unique global solution in~\eqref{eq:class}.
+It is continuous into $L^2$ on every bounded substrip and satisfies
+\begin{equation}\label{eq:uloc}
+ \norm{u(t)}_b\le C_\nu\big(\norm{u(s)}_b+\norm{u(s)}_b^2\big)
+ e^{-(t-s)/20000},\qquad 0\le s\le t.
+\end{equation}
+In particular the only ancient perturbation in this class with bounded
+$\norm{u}_b$ uniformly over its past is zero.
+\end{theorem}
+
+The two pressure conventions matter. A spatially uniform, time-dependent
+pressure gradient can drive a flow on the infinite strip if the section
+flux is left undetermined. For example, the steady perturbation
+$(1/4-y^2,0)$ with $p=-2\nu x$ has finite $b$ norm and flux $1/6$.
+Theorem~\ref{thm:local} excludes this forcing by prescribing zero flux.
+Theorem~\ref{thm:decay} includes periodic perturbations of nonzero flux.
+Neither assertion treats three-dimensional disturbances or arbitrary
+Reynolds number.
+
+\begin{theorem}[Growth and observations]\label{thm:count}
+At $\Rey=202$ there are numbers $k_-,k_+$ with
+\[
+ 2.44791747276<k_-<2.44791747277,\quad
+ 5.58075241883<k_+<5.58075241884
+\]
+such that the real positive index of $Q_\nu$ on the cylinder is
+\begin{equation}\label{eq:index}
+ p(L,202)=2\#\{j\in\mathbb N:k_-<2\pi j/L<k_+\}.
+\end{equation}
+Here the index is the largest dimension of a subspace on which the
+form is strictly positive away from zero. It is positive exactly when
+$L>2\pi/k_+$. Strict initial energy growth then occurs along actual
+solutions. It also occurs on the strip.
+
+At any $\Rey>0$, consider a continuous, locally positive definite
+Lyapunov functional near zero in $\HH$, zero at the origin and
+nonincreasing on every solution segment there. If it depends only on
+energy, the entire horizontal mean profile and $n$ bounded real
+linear observations, then $n\ge p(L,\Rey)$. For fixed $L$,
+\[
+ p(L,\Rey)=\frac{L\Rey}{8\pi^2}+O\big((1+L)\sqrt{\Rey}\big)
+ \quad(\Rey\longrightarrow\infty).
+\]
+On the finite-energy strip above the energy threshold no such
+functional of energy and finitely many bounded real linear
+observations exists.
+\end{theorem}
+
+At $202$ the count grows as $(k_+-k_-)L/\pi+O(1)$.
+The filters below have fixed compact frequency supports and use
+one scalar wall projection per field and frequency. On a cylinder
+this is $O(1+L)$ real observations, matching the necessary order.
+Theorem~\ref{thm:count} concerns information used by the functional.
+It gives no instability conclusion for the flow.
+
+\subsection{Energy solutions and tests}\label{sec:weak}
+For the finite-energy problems we record the analytic details used
+later. Write $\gradp\psi=(-\psi_y,\psi_x)$. The primitive
+$\psi=-\int_{-1/2}^y u_1(x,r)\dd r$ satisfies $\psi_x=u_2$ by the
+extended divergence equation. The flux is constant in $x$, hence
+zero on the strip by integrability. There $\psi\in H^1_0$, and for
+$u\in\WW$ it is in $H^2_0$ with clamped traces. Compact smooth
+approximation follows by cutting off in $x$, extending by zero,
+shrinking the vertical support slightly and mollifying. The same
+argument works on the cylinder after separating the horizontal mean,
+which is an arbitrary horizontal shear. Smooth wall-zero shears are
+dense in its energy space.
+
+In the triple $\WW\subset\HH\subset\WW'$ the pressure-free right side
+$\NN_\nu(u)$ is given by
+\begin{equation}\label{eq:weak}
+ \langle u_t,g\rangle=-\nu(\nabla u,\nabla g)-
+ (y\partial_xu+u_2 e_1,g)+\int_\Omega(u\otimes u):\nabla g,
+ \qquad g\in\WW .
+\end{equation}
+Here $(\nabla g)_{ij}=\partial_j g_i$ and the spatial measure is
+as above. Pressure follows from the distributional gradient criterion.
+In the periodic case testing the entire mean excludes an additional
+constant horizontal gradient. On the strip the gradient after time
+testing belongs to $H^{-1}$ for finite-energy solutions, excluding
+a nonzero constant driving term by testing on successively longer
+rectangles.
+
+For completeness, the two-dimensional inequality
+$\norm{u}_4^2\le C\norm{u}_2\norm{\nabla u}_2$ follows by extension,
+using a cutoff over finitely many periods and wall Poincar\'e on the
+cylinder. Here $C$ may depend on $L$. Thus for
+$u\in L^\infty_t\HH\cap L^2_t\WW$ on a finite time slab, the right
+side is in $L^2_t\WW'$. The Hilbert triple chain rule gives continuity
+into $\HH$ and $E'=Q_\nu$ by the two transport cancellations.
+Testing the difference of two solutions leaves a nonlinear term
+bounded by $C\norm{\nabla u}_2\norm{w}_2\norm{\nabla w}_2$ for the
+difference $w$. Young's inequality and Gronwall give uniqueness and
+continuous dependence.
+
+Existence follows by Galerkin approximation as in the energy method
+for the two-dimensional equations~\cite{Temam}. To detail the passage
+on the strip, use nested spans of a $\WW$-dense sequence of smooth
+compact solenoidal fields orthonormalized in $\HH$. Project the
+initial datum in $\HH$. The inequality $E'\le E-\nu D$ gives uniform
+bounds on finite slabs. Each fixed included coefficient has bounded
+$H^1$ norm in time by~\eqref{eq:weak}. For every bounded substrip $K$
+and $\delta>0$,
+\[
+ \norm{w}_{L^2(K)}^2\le\delta\norm{w}_{\WW}^2+
+ C_\delta\sum_{j\le n_\delta}|(w,g_j)|^2 .
+\]
+Otherwise a sequence bounded in $\WW$ with every fixed coefficient
+tending to zero would violate local compactness. Integrate on
+differences and extract a diagonal subsequence. Strong local $L^2$
+convergence gives local $L^1$ convergence of the quadratic products.
+This suffices for each basis test, and density gives the equation
+and initial trace. On the cylinder the same argument uses global
+compactness.
+
+\section{Where energy alone fails}\label{sec:energy}
+
+Use Fourier coefficients with basis $e^{\ii kx}$, $k=2\pi j/L$, or
+the transform $\widehat u(k)=\int_\RR e^{-\ii kx}u(x)\dd x$ with
+inverse measure $\dd k/(2\pi)$. Write $\int_k$ for the corresponding
+sum or integral. For $k\ne0$, a velocity coefficient in the form
+domain has the representation $U_k(f)=(-f',\ii k f)$ with
+$f\in H^2_0(I;\CC)$. A prime on a wall profile means differentiation
+in $y$. Using unmarked norms here for $L^2(I)$, put
+\begin{equation}\label{eq:forms}
+ \begin{split}
+ B_k(f)&=\norm{f'}^2+k^2\norm{f}^2,\qquad
+ D_k(f)=\norm{f''}^2+2k^2\norm{f'}^2+k^4\norm{f}^2,\\
+ P_k(f)&=k\Imag\int_I\overline f f'\dd y.
+ \end{split}
+\end{equation}
+Thus the energy derivative per sign is $P_k-\nu D_k$.
+The mean gives only viscous loss. The real field includes both
+conjugate signs. On the strip no coefficient at a single frequency
+carries mass.
+
+\begin{proposition}\label{prop:orr}
+The minimum positive Reynolds number for energy neutrality over
+positive wavenumbers satisfies
+\[
+ 177.21418680183<R_*<177.21418680184.
+\]
+There is a unique minimizing positive wavenumber. At $\Rey=202$
+the complex positive index at a positive wavenumber is one on
+$(k_-,k_+)$ and zero elsewhere, with the brackets in
+Theorem~\ref{thm:count}.
+\end{proposition}
+
+\begin{proof}
+On the Hilbert space with norm $D_k^{1/2}$, the Hermitian form $P_k$
+defines a compact self-adjoint operator by compactness into $H^1$.
+A real nonzero smooth interior bump times $e^{\ii y}$ gives positive
+production for $k>0$. The largest eigenvalue is continuous in $k$
+by local uniform equivalence of the norms and continuity of the forms.
+It vanishes at both ends of the positive axis by
+$P_k\le k\norm{f''}^2/\pi^3$, $P_k\le B_k/2$ and
+$D_k\ge(k^2+\pi^2)B_k$. Its reciprocal attains a minimum.
+
+Set $z=k^2$. A kernel vector of the polarized form $D_k-\Rey P_k$ solves
+the clamped equation
+\[
+ f^{(4)}-2zf''+z^2 f+\ii\Rey k f'=0 .
+\]
+Translate the wall interval to $[0,1]$. Let $u,v$ be its two left
+clamped solutions with initial second and third derivatives $(1,0)$
+and $(0,1)$, and put $p_{ij}=u^{(i)}v^{(j)}-u^{(j)}v^{(i)}$.
+For $b=\ii\Rey k$, differentiating gives
+\[
+\begin{array}{lll}
+ p'_{01}=p_{02},&p'_{02}=p_{03}+p_{12},&
+ p'_{03}=p_{13}-b p_{01}+2z p_{02},\\
+ p'_{12}=p_{13},&p'_{13}=p_{23}+z^2p_{01}+2zp_{12},&
+ p'_{23}=z^2p_{02}+b p_{12}.
+\end{array}
+\]
+Consequently $g=p_{01}$ solves $g^{(6)}=4zg^{(4)}-\Rey^2zg$ with
+initial derivatives $(0,0,0,0,2,0)$ through order five. The right-wall
+determinant $F=g(1)$ vanishes exactly at positive reciprocal
+eigenvalues when $\Rey>0$. With $\xi=\Rey^2$ its two expansions are
+\begin{align}
+ F(z,\xi)&=2\sum_{n\ge0}\frac{q_n}{(2n+4)!},
+ &q_n&=4zq_{n-1}-\xi zq_{n-3}\quad(n>0), \label{eq:rec}\\
+ F(z,\xi)&=\sum_{m\ge0}c_m(\xi)z^m,
+ & c_m&=2\sum_{j=0}^m{m\choose j}
+ \frac{4^{m-j}(-\xi)^j}{(4+2m+4j)!}.\label{eq:series}
+\end{align}
+Here $q_0=1$ and negative subscripts give zero. A path with $m$
+steps of sizes one and three, including $j$ threes, ends at $m+2j$.
+This gives~\eqref{eq:series}. The absolute recurrence has at most
+geometric growth on compact sets, justifying regrouping and
+differentiation.
+
+For $0\le\xi\le202^2$ all $-c'_m(\xi)$ are positive for $m\ge1$.
+Indeed the derivative at $m=1$ has constant sign, and for $m\ge2$
+the successive absolute ratios of the alternating derivative terms
+are bounded by
+\[
+ \frac{(m-1)202^2}{4(2m+9)(2m+10)(2m+11)(2m+12)}<0.28 .
+\]
+The bound peaks at $m=3$ by comparison of successive values. Hence
+$F$ decreases strictly in $\xi$ for $z>0$. Since $F(z,0)>0$, at most
+one eigenvalue can reach neutrality by $202$. A zero is simple in
+$\xi$, so the two-by-two boundary matrix there has rank one.
+The self-adjoint eigenspace has complex dimension one. Strict
+positivity of $P_k-\nu D_k$ in some direction is thus equivalent
+to $F(z,\xi)<0$ in this range.
+
+For $177\le\Rey\le202$ both $c_1,c_2$ are negative by evaluation at
+$177$ and monotonicity. For $m\ge4$ the absolute term ratios in
+$c_m$ are bounded by
+\[
+ \frac{m\,202^2}{4(2m+5)(2m+6)(2m+7)(2m+8)}
+ \le \frac{202^2}{13\cdot14\cdot15\cdot16}<1 ,
+\]
+again by consecutive comparison. Thus $c_m>0$ there. Now
+$F_z/z^2=c_1/z^2+2c_2/z+3c_3+\sum_{m\ge4}mc_mz^{m-3}$
+increases strictly from $-\infty$ to $+\infty$. Its unique zero is
+the nondegenerate global minimum point of $F$ as a function of $z$.
+The minimum depends continuously and strictly decreasingly on $\xi$.
+
+We give the precise rational tests in \texttt{energy.py}. On
+$1\le z\le36$, the absolute majorant of $q_n$ is at most $200^n$
+since $144/200+36\cdot202^2/200^3<1$. One $z$ derivative costs at
+most a factor $n$ there. After $n=64$ a common error bound for
+$F,F_z$ is $4\cdot65\cdot200^{65}/134!$ by the geometric bound
+with successive ratio less than $1/2$. Let $a=14.33936061$,
+$b=14.33936063$. At the lower proposed $R_*$ endpoint the tests give
+\[
+ F_z(a)<0<F_z(b),\qquad F(a)+\frac{F_z(a)}{a^2}b^2(b-a)>0.
+\]
+The second expression bounds the minimum below by monotonicity of
+$F_z/z^2$. At the upper endpoint $F(a)<0$. At $202$ the signs
+of $F(k^2,202^2)$ at the four proposed wavenumber endpoints in
+increasing order are $+,-,-,+$. This proves the assertions.
+\end{proof}
+
+Each positive complex direction at a positive wavenumber contributes
+two real directions with its conjugate. This proves~\eqref{eq:index}.
+The open period intervals $(2\pi j/k_+,2\pi j/k_-)$, $j\ge1$,
+overlap successively since $k_+>2k_-$. The first lower endpoint
+is excluded. On the strip at any $\Rey>R_*$ take a fixed clamped
+profile with strict growth, a smooth frequency bump supported in a
+small positive interval where the same sign holds, and its conjugate
+reflection. Such a profile can be taken smooth by density.
+
+These tests give growth in the equation itself. For a smooth growing
+datum $u_0$ of either type and $w=u-u_0$, testing the difference with
+$w$ gives
+\[
+ \tfrac12(\norm{w}_2^2)'+\nu D(w)
+ \le (\tfrac12+\norm{\nabla u_0}_\infty)\norm{w}_2^2+
+ \norm{\nu\Delta u_0-y\partial_xu_0-(u_0)_2e_1-u_0\cdot\nabla u_0}_2
+ \norm{w}_2.
+\]
+It follows that $\norm{w(t)}_2=O(t)$ and
+$\int_0^tD(w)\dd s=O(t^2)$. Averaging the energy identity gives
+$E'_+(0)=Q_\nu(u_0)>0$. Nonzero scalar multiples retain the sign.
+
+\section{A local correction to the energy}\label{sec:correction}
+
+\subsection{Wall coordinates and three fields}
+Use the ordinary Legendre polynomials $P_n^{\rm Leg}$ on $[-1,1]$,
+normalized at $1$. Let $e_i$ be the double primitive from $-1/2$ of
+$\ii^{i\bmod 2}P_{i+2}^{\rm Leg}(2y)$, $i\ge0$. These profiles are
+clamped because the second derivatives have zero zeroth and first
+moments. They span the clamped space by completeness of the Legendre
+expansion of the second derivative. Conjugating a coefficient vector
+for a real velocity requires the additional diagonal signs $(-1)^i$
+when passing from $k$ to $-k$.
+
+At $k=0$ on the cylinder include one extra column $e_{-1}$ obtained
+by twice integrating $\ii P_1^{\rm Leg}(2y)$. Its velocity is
+$(\ii(1/4-y^2),0)$, with flux $\ii/6$ and squared gradient norm
+$1/3$. Its coefficient is imaginary for real data. The second
+derivatives of these columns form a basis for mean-zero wall
+functions, as needed for the derivative of any wall-zero shear.
+The extra streamfunction need not vanish at the upper wall.
+The column is used only at $k=0$ and its vertical velocity is always
+set to zero.
+
+Choose the rational constants
+\[
+ c=15/4,\qquad R=3/5,\qquad H=Rc=9/4 .
+\]
+Let $f_a(k),f_b(k),f_m(k)$ be linear combinations of $e_0,\ldots,e_5$
+whose coefficients are quadratic polynomials. In \texttt{profiles.json}
+divide every entry by $10^6$. The first row gives
+\[
+ (d,e,\tau)=(0.177999,0.151466,0.113662).
+\]
+The next three rows give the constant, linear and quadratic coefficient
+vectors of $f_a$, and the next two groups of three do the same for
+$f_b,f_m$. The argument is $k/c-1$ for the waves $a,b$ and $k/c$
+for $m$. The latter satisfies $f_m(-k)=\overline{f_m(k)}$.
+Define
+\begin{equation}\label{eq:filters}
+ w(k)=\frac{\abs{[c-c/2,c+c/2]\cap[k-H/2,k+H/2]}}{H},
+ \qquad w_0(k)=(1-|k|/H)_+ .
+\end{equation}
+For a wall profile $f(k)$ and scalar weight $\omega(k)$ let
+\[
+ J_{f,\omega}u(x)=
+ \int_k e^{\ii kx}\omega(k)\int_I\overline{U_k(f(k))}\cdot\widehat u(k,y)
+ \dd y .
+\]
+Write $A=J_{f_a,w}u$, $B=J_{f_b,w}u$, $M=J_{f_m,w_0}u$.
+The two wave fields are complex with positive frequencies only.
+The low field is real. Although the extra mean column is orthogonal
+to its even stream test at zero, the column participates in the
+nonlinear stresses.
+
+\subsection{The functional}
+Identify complex numbers with real pairs, with
+$a\cdot b=\Real(\overline a b)$. At each $x$ use
+\[
+ a=A/d,\quad b=B/e,\quad m=M/(de),\quad
+ t=|a|^2+|b|^2,\quad q=a\cdot b,\quad S=t+m^2,\quad D_f=1+S .
+\]
+For $1/202\le\nu\le1/177$ take
+\begin{equation}\label{eq:V}
+ F=m+\frac{q-m}{D_f},\qquad W(u)=de\,\XX F,\qquad V(u)=E(u)-\tau W(u).
+\end{equation}
+The rational function has bounded first and second derivatives,
+as is seen by differentiating and counting degrees at infinity.
+Its value and gradient vanish at zero. Thus $\XX F$ is continuously
+Fr\'echet differentiable in the $L^2$ fields by Taylor's inequality.
+The complex adjoints of the filters have multipliers $\omega U_k(f)$
+and map $L^2(X)$ boundedly into the complexified $\WW$ by compact
+frequency support and clamping. Taking real components gives the
+corresponding real adjoints. In particular the filters act from
+$\WW'$ to $L^2(X)$, and the three fields have time derivatives in
+$L^2_tL^2_x$ on finite time slabs. The chain rule applies.
+
+Write $G_1=F_a,G_2=F_b,h=F_m$ and $z=2(m-q)/D_f$. Then
+\[
+ G_1=(b+za)/D_f,\quad G_2=(a+zb)/D_f,\quad
+ h=(S+mz)/D_f .
+\]
+The terms multiplying $A',B',M'$ in $W'$ are $eG_1,dG_2,h$,
+respectively. Here derivatives of observed fields denote time
+derivatives.
+
+\begin{lemma}\label{lemma:sector}
+For all $a,b,m$,
+\begin{gather}
+ 2|F|\le S,\qquad 0\le h\le9/8,\qquad
+ |G_1|^2+|G_2|^2\le \kappa^2,\qquad \kappa=21/40, \label{eq:gradient}\\
+ G_2\cdot a+h|a|^2-p|G_1-vb|^2-r|G_2-w_*a|^2-sh^2
+ \ge\alpha |a|^2-\beta |b|^2-\gamma m^2, \label{eq:sector}
+\end{gather}
+where $(p,r,s,v,w_*,\alpha,\beta,\gamma)
+=(400,180,70,200,500,955,355,85)/1000$.
+\end{lemma}
+
+\begin{proof}
+We have $2|q+mS|\le t+m^2+S^2$. Also $|z|\le1$ and
+$D_f^2 h\ge S D_f+2m^2-|m|t\ge0$, while
+\[
+ 8D_f^2(9/8-h)\ge(m^2-3)^2+2t(m^2-4|m|+5)+t^2.
+\]
+We describe the two exact polynomial tests in \texttt{sector.py}.
+For the gradient bound use
+$D_f^2(|G_1|^2+|G_2|^2)=t(1+z^2)+4qz$.
+Change signs of $m,b$ together if necessary to make $m\ge0$.
+Write $t=X^2+Y^2$, $2q=X^2-Y^2$, $m=Z$ with $X,Y,Z\ge0$.
+Introduce a homogenizing variable $W_0$, set to one at the end.
+With $D=X^2+Y^2+Z^2+W_0^2$, $b_0=X^2-Y^2$ and $T=2ZW_0-b_0$,
+the polynomial to be proved nonnegative is
+\[
+ 21^2 D^4-40^2 W_0^2\{(X^2+Y^2)(D^2+T^2)+2b_0TD\}.
+\]
+
+For~\eqref{eq:sector}, after moving the right side to the left and
+multiplying by $D_f^4$, the result is quadratic in $q$ at fixed
+lengths and $m$. Its leading coefficient is
+\[
+ -2D_f^2+4p[D_f(1-vD_f)-|a|^2]
+ +4r[D_f(1-w_*D_f)-|b|^2]-4sm^2\le0
+\]
+by $p(1-v)+r(1-w_*)\le1/2$. It suffices to check parallel and
+antiparallel vectors. Reversing $b,m$ together preserves the
+inequality. Take scalar $a=X,b=Y,m=\pm Z$ with $X,Y,Z\ge0$.
+For each sign put $Z'=\pm Z$, $T'=2(Z'W_0-XY)$ and set
+\[
+ A_0=W_0(YD+XT'),\qquad B_0=W_0(XD+YT'),\qquad
+ H_0=D(D-W_0^2)+W_0 Z'T'.
+\]
+The two degree-ten tests use
+\[
+\begin{split}
+ &1000(W_0XB_0+X^2H_0)D^2
+ -16(5A_0W_0-YD^2)^2-45(2B_0W_0-XD^2)^2\\
+ &\hspace{1cm}{}-70(H_0W_0)^2+(-955X^2+355Y^2+85Z^2)D^4\ge0 .
+\end{split}
+\]
+All three tests use integer arithmetic. Nonnegative coefficients
+suffice. Otherwise select two variables and substitute $(x,2y+x)$
+or $(2x+y,y)$ for that pair, doubling the others. These two cones
+cover the orthant, including the boundary. Recursing to nonnegative
+coefficients takes $157,133,62$ terminal cones, respectively.
+The pair selection only affects the cost of the test.
+\end{proof}
+
+\subsection{The linear and quadratic derivatives}
+Write $A'=L_A+N_A$ and likewise for $B,M$, where $L$ uses the
+linear terms of~\eqref{eq:weak} and $N$ its quadratic term.
+For the clamped basis at $k\ge0$ define real matrices by
+\[
+ \begin{array}{ll}
+ K_{ij}=\int_I\overline{e_i'}e_j',&
+ M_{ij}^{\rm w}=\int_I\overline{e_i}e_j,\\
+ T_{ij}=\Imag\int_I\overline{e_i}e_j',&
+ (Y_G)_{ij}=\Imag\int_I y\overline{e_i'}e_j',\quad
+ (Y_V)_{ij}=\Imag\int_I y\overline{e_i}e_j .
+ \end{array}
+\]
+Here and below wall integrals without a differential use $\dd y$.
+In the first row the integrals are real by parity. The phase on
+odd columns makes $T$ real symmetric and $Y_G,Y_V$ real skew.
+In these coordinates the matrices for~\eqref{eq:forms} and the
+tested linear evolution are
+\begin{equation}\label{eq:linear}
+ \begin{split}
+ B_k&=K+k^2M^{\rm w},\quad
+ D_k=D_0+2k^2K+k^4M^{\rm w},\quad (D_0)_{ij}=\delta_{ij}/(2i+5),\\
+ P_k&=kT,\qquad F_{\nu,k}=k(Y_G+k^2Y_V)+kT-\nu D_k .
+ \end{split}
+\end{equation}
+Indeed the shear term tested on $e_i$ is
+$\ii k\int_I\overline{e_i'}e_j=-\ii k\int_I\overline{e_i}e_j'$.
+The transport term is $-\ii k$ times the $y$-weighted velocity
+pairing. Parity removes the unwanted real parts of the integrals
+before multiplication by $\ii$. For the coefficient row of each
+weighted test, right multiplication by $B_k$ gives the measurement
+and by $F_{\nu,k}$ its linear time derivative. At zero the extra
+column has zero linear response in all three rows by parity and
+the wave filter.
+
+For left frequency $l$, right frequency $k$, output $q=k-l$ and
+test $f=f(q)$ define the symmetric matrix
+\begin{equation}\label{eq:stress}
+ K_f(q,y)=\begin{pmatrix}u_f&v_f\\v_f&-u_f\end{pmatrix},\qquad
+ u_f=\ii q\overline{f'},\qquad v_f=-\tfrac12(\overline{f''}+q^2\overline f).
+\end{equation}
+Here $q$ is a frequency, independent of the scalar in the lemma.
+The quadratic row before its scalar filter is the sum or integral
+of $e^{\ii qx}\widehat u(l)^*K_f(q,y)\widehat u(k)$ over $y,l,k$,
+where a star is conjugate transpose. This follows by symmetrizing
+the gradient of the conjugate test in~\eqref{eq:weak} and using
+reality of the physical velocity. For the strip, first compute on
+smooth fields of compact frequency support. The bilinear bounds in
+Section~\ref{sec:tails} justify the extension by density.
+
+With $T_B=L_B-A$ put
+\begin{equation}\label{eq:L}
+\begin{split}
+ \LL={}&\alpha |A|^2-\beta (d/e)^2|B|^2-\gamma M^2/e^2+
+ vB\cdot L_A+w_* A\cdot T_B\\
+ &-\frac{e^2}{4pd^2}|L_A|^2-\frac1{4r}|T_B|^2
+ -\frac1{4sd^2}|L_M|^2 .
+\end{split}
+\end{equation}
+Multiply~\eqref{eq:sector} by $d^2$. Apply Young's inequality to
+the remainders $e(G_1-vb)\cdot L_A$, $d(G_2-w_*a)\cdot T_B$
+and $hL_M$ with the three squared penalties in that inequality.
+The result is
+\begin{equation}\label{eq:Wprime}
+ W'\ge\XX\big\{\LL+h(N_M-|A|^2)+eG_1\cdot N_A+dG_2\cdot N_B\big\}.
+\end{equation}
+In particular the square $|A|^2$ will be compared with the actual
+low-frequency stress. Bounding the two separately would lose the
+correlation used in the proof.
+
+\section{Sliding frequency windows}\label{sec:windows}
+
+Write $\widehat u(k)=U_k(\sum_i x_i(k)e_i)$, with the extra
+zero column understood. Fix $N=18$ and use indices $0,\ldots,N-1,-1$
+in this order, padding the last entry with zero when $k\ne0$.
+We first compute the part of each stress for which both inputs
+are retained. High wall columns have no effect on the linear
+measurements by the degree argument in Section~\ref{sec:tails}.
+
+\subsection{Exact factorization}
+Partition the moving centre $s$ into intervals
+$I_j=[(j-1/2)c,(j+1/2)c]$, $j\in\mathbb Z$.
+Common endpoints have measure zero. Let $\lambda(t)$ be the column
+of the six Lagrange cardinal polynomials with nodes
+\[
+ -1,\quad -13/20,\quad -1/5,\quad 1/5,\quad 13/20,\quad 1 .
+\]
+Write $J(t)=\lambda(t)\otimes{\rm Id}_{19}$. In $I_j$ use the
+$114$-component columns
+\begin{align*}
+ Y_s(x)&=\int_{|k-s|<H/2} e^{\ii kx}J(k/c-j)x_{\rm low}(k),\\
+ Z_s(x)&=\int_{|k-s|<c/2} e^{\ii kx}J(k/c-j)x_{\rm low}(k).
+\end{align*}
+The integrals here use the inverse Fourier measure or the periodic
+sum. In $Z_{s-c}$ use cell $j-1$. The cardinal polynomials are
+evaluated even between nodes. No approximation of the input
+spectrum is made.
+
+Let $C_{j,f}$ have $19$-by-$19$ blocks indexed by a left and
+a right node $x_0,z_0$. Put $\delta=0$ for $f_m$ and $1$ for
+$f_a,f_b$. With $l=c(j-\delta+x_0)$, $k=c(j+z_0)$, the block
+entries in wall indices $a_0,b_0$ are
+\[
+ \int_I U_l(e_{a_0})^*K_f(k-l,y)U_k(e_{b_0})\dd y .
+\]
+Set the vertical component of column $-1$ to zero at all nodes.
+Only its value at physical frequency zero will be used. The
+polynomial degree in either input frequency is at most five by
+\eqref{eq:stress}. Thus the two cardinal expansions recover every
+entry exactly at the physical pair. The matrices are real by
+wall parity and the specified phases. Also $C_{j,m}$ is symmetric
+because $f_m(-q)=\overline{f_m(q)}$.
+
+For retained input columns we have
+\begin{align}
+ N_M^{\rm low}
+ &=\frac1H\sum_j\int_{I_j} Y_s^*C_{j,m}Y_s\dd s, \label{eq:low}\\
+ N_A^{\rm low}
+ &=\frac1H\sum_j\int_{I_j} Z_{s-c}^*C_{j,a}Y_s\dd s, \label{eq:wave}
+\end{align}
+and similarly for $N_B^{\rm low}$. For each fixed $k,l$ the set of
+centres common to the two inputs has length $Hw_0(k-l)$ or
+$Hw(k-l)$ respectively. This proves the identities for finite
+spectra, and the norm estimates below justify the general case.
+The low and wave windows use different left widths.
+
+On $I_1$ let $\ell_+$ be the row at the six nodes of the unfiltered
+$a$ measurement, with extra column zero. It has degree at most four
+in frequency. For $x_0$ the associated frequency is $c(1+x_0)$.
+Let $\ell_-$ reverse the node order and multiply each column by
+$(-1)^i$ in the wall index. Then
+\[
+ A=H^{-1}\int_{I_1}\ell_+Y_s\dd s,\qquad
+ \overline A=H^{-1}\int_{I_{-1}}\ell_-Y_s\dd s .
+\]
+Averaging the two Cauchy--Schwarz bounds on intervals of length $c$ gives
+\begin{equation}\label{eq:Jensen}
+ N_M^{\rm low}-|A|^2\ge\frac1H\sum_j\int_{I_j}Y_s^*D_jY_s\dd s,
+ \quad
+ D_j=C_{j,m}-\begin{cases}
+ \ell_\pm^*\ell_\pm/(2R),&j=\pm1,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+In particular the factor $1/R=c/H$ is needed even where the wave
+filter equals one.
+
+\subsection{A simultaneous bound for all three stresses}
+Retain low centres $-5\le j\le5$ and wave right centres
+$-4\le j\le5$. Combine the low contributions on $I_{-5}$ and
+$I_5$. Indeed $Y_{-s}$ is $\overline{Y_s}$ with nodes reversed and
+wall columns multiplied by $(-1)^i$, by reality and the symmetry
+of the nodes. The low kernel at $(-l,-k)$ is the conjugate of that
+at $(l,k)$ in physical velocity components. Thus the real quadratic
+forms at opposite centres are equal, including their sign.
+There is no subtraction in these two cells.
+
+For each $-4\le j\le5$ split $I_j$ into five equal closed intervals
+$I_{ji}$ indexed left to right by $i=0,\ldots,4$.
+Use the supplied quadratic forms $R_{ji}$ on $Y_s$ and $L_{ji}$
+on $Z_{s-c}$. The same $Y_s$ occurs in the low and both wave products.
+Put
+\begin{equation}\label{eq:envelow}
+ B_{ji}(h)=R_{ji}+h(1+\one_{\{j=5\}})D_j .
+\end{equation}
+Define $A_1=\kappa e C_{j,a}$,
+$A_2=\kappa d C_{j,b}$. At each of $h=0,9/8$ check
+\begin{equation}\label{eq:envewave}
+ \begin{pmatrix}
+ L_{ji}&A_1/2&A_2/2\\ A_1^*/2&B_{ji}(h)&0\\
+ A_2^*/2&0&B_{ji}(h)
+ \end{pmatrix}\succeq0 \qquad (j>0).
+\end{equation}
+For $-4\le j\le0$ use the same test after interchanging $L_{ji}$
+and $B_{ji}(h)$ and replacing each $A_r$ by $A_r^*$.
+By affinity these tests hold throughout $0\le h\le9/8$.
+
+To see the consequence, abbreviate $Y=Y_s$, $Z=Z_{s-c}$. For
+$j>0$ substitute $(Z,\zeta_1Y,\zeta_2Y)$ for a complex unit pair
+$\zeta$. Minimization over the pair gives
+\[
+ Y^*B_{ji}(h)Y+Z^*L_{ji}Z\ \ge\
+ (|Z^*A_1Y|^2+|Z^*A_2Y|^2)^{1/2}.
+\]
+In the reversed test use $(Y,\zeta_1 Z,\zeta_2 Z)$ to obtain
+the same bound. By~\eqref{eq:gradient} the right side dominates
+the magnitude of the two wave contributions in~\eqref{eq:Wprime}
+at this centre. Moving $h(1+\one_{\{j=5\}})Y^*D_jY$ to the stress side gives
+$Y^*R_{ji}Y+Z^*L_{ji}Z$ as an upper bound for the combined loss.
+This use of~\eqref{eq:Jensen} is valid because $h\ge0$.
+
+\subsection{A diagonal cost}
+For width $b$ and centre interval $I_{ji}$ write
+\[
+ \omega_{ji,b}(k)=H^{-1}\abs{I_{ji}\cap[k-b/2,k+b/2]},\quad
+ J_j(k)=J(k/c-j).
+\]
+Integrate in $x$ and in $s$ with measure $\dd s/H$. By Plancherel
+the matrix cost at frequency $k$ is
+\begin{equation}\label{eq:pull}
+\begin{split}
+ C(k)={}&\sum_{j=-4}^5\sum_{i=0}^4
+ \omega_{ji,H}(k)J_j(k)^*R_{ji}J_j(k)\\
+ &+\sum_{j=-4}^5\sum_{i=0}^4
+ \omega_{j-1,i,c}(k)J_{j-1}(k)^*L_{ji}J_{j-1}(k).
+\end{split}
+\end{equation}
+The shift $j-1$ comes from the centre $s-c$ on the wider window.
+Let $S_0$ be diagonal with signs $(-1)^i$ including index $-1$.
+Use
+\[
+ \overline C(k)=\tfrac12\{C(k)+S_0 C(-k) S_0\}.
+\]
+Real velocities satisfy $x(-k)=S_0\overline{x(k)}$, so this
+average preserves the integrated cost, including at zero. Discard
+the extra row and column for nonzero frequencies. The factor $\tau$
+enters when subtracting the cost in the dissipation estimate for
+$V$. It has yet to be included in~\eqref{eq:pull}.
+
+\section{The two infinite remainders}\label{sec:tails}
+All costs in this section include $\tau$. We first give a bilinear
+estimate valid on an arbitrary measurable set of centres. It will
+be used on omitted centres with all wall columns, and on retained
+centres when at least one wall column is omitted.
+
+\subsection{A uniform stress estimate}
+Put $(\Delta,b)=(0,H)$ for the low row and $(c,c)$ for either
+wave row. In an interacting pair let
+\[
+ t=2(l-s+\Delta)/b,\qquad r=2(k-s)/H,\qquad
+ q=\Delta+(Hr-bt)/2 .
+\]
+Write $K_f(q,y)=\sum_{j=0}^4 K_{fj}(t,y)P_j^{\rm Leg}(r)$.
+This expansion is exact by~\eqref{eq:stress}. Write $u_{fj},v_{fj}$
+for the two entries of the first row of $K_{fj}$ and put
+\begin{align*}
+ T_{fj}(y)&=\frac{1}{2j+1}\av_{-1\le t\le1}
+ (|u_{fj}|^2+|v_{fj}|^2),\\
+ C_{\rm w}(y)&=\frac{\tau\kappa}{\sqrt R}\sum_{j=0}^4
+ \sqrt{e^2 T_{aj}(y)+d^2 T_{bj}(y)},\qquad
+ C_{\rm m}(y)=\frac{9\tau}{8}\sum_{j=0}^4\sqrt{T_{mj}(y)} .
+\end{align*}
+We will use the verified bound
+\begin{equation}\label{eq:cap}
+ C_{\rm w}(y)+C_{\rm m}(y)\le 5795123521/10^{10}<C_*:=3/5 .
+\end{equation}
+
+To see why these are the required costs, take real input vector
+fields $F,G$ on the left and right. At fixed $y$ the $j$th
+stress contribution is $L_{fj}^*R_j$ with
+\[
+ L_{fj}=\int_{|t|<1}K_{fj}(t,y)^*\widehat F(l,y)e^{\ii lx},
+ \qquad
+ R_j=\int_{|r|<1}P_j^{\rm Leg}(r)\widehat G(k,y)e^{\ii kx}.
+\]
+Integration in the full centre line gives
+\[
+ \int_\RR\XX|R_j|^2\frac{\dd s}{H}=\frac{\XX|G|^2}{2j+1},\qquad
+ \int_\RR\XX|L_{fj}|^2\frac{\dd s}{H}
+ =\frac bH(2j+1)T_{fj}\XX|F|^2.
+\]
+Indeed Plancherel removes distinct frequencies. Changing from $s$ to
+$t$ gives the same matrix $\av_t K_{fj}K_{fj}^*$ for each $l$.
+The diagonal entries equal $(2j+1)T_{fj}$ and the off-diagonal
+entries are purely imaginary and skew. The latter terms cancel
+on summing both signs, since $F$ is real. No cancellation for
+a single complex coefficient is assumed.
+
+Restrict now to any set of $s$. Use Cauchy--Schwarz in $x,s$,
+extending each squared norm to the full centre line. Before doing so
+bound the two wave terms together by
+$\tau\kappa(e^2|L_{aj}|^2+d^2|L_{bj}|^2)^{1/2}|R_j|$
+and the low term by $9\tau|L_{mj}||R_j|/8$.
+The costs at each $y$ are at most $C_{\rm w}$ and $C_{\rm m}$
+respectively times $(\XX|F|^2\XX|G|^2)^{1/2}$. All restrictions
+of input frequencies below preserve reality. This bound also proves
+absolute integrability of the stress products in $x,s,y$, first for
+finite sums or smooth compact spectra and then by bilinear continuity
+in the velocity $L^2$ norm. It applies to the unweighted rows separately
+by the same calculation. Thus the Fourier identities extend to the
+strip without using individual plane waves as weak tests.
+
+For~\eqref{eq:cap}, \texttt{model.py} forms the moments of the
+powers $(Rr/2-bt/(2c))^i$, $0\le i\le4$, against
+$P_j^{\rm Leg}(r)$ with normalized measure $\dd r/2$.
+Products of these moments averaged over $t$, times $2j+1$, give
+the coefficients for the squared entries in $T_{fj}$. The real
+and imaginary parts contribute separate squares. The resulting
+radicands, with constant factors brought under the roots, are even
+polynomials in $y$. On each of the sixteen intervals between
+successive multiples of $1/32$ in $[0,1/2]$, bound each by its
+largest Bernstein coefficient. For each rational upper bound $p/q$
+use $(1+\lfloor\sqrt{\lfloor 10^{20}p/q\rfloor}\rfloor)/10^{10}$.
+Taking the maximum of the sums gives~\eqref{eq:cap}.
+
+\subsection{Omitted centres}
+Put $k_0=4c=15$, $k_2=6c=45/2$. All inputs on retained centres have
+$|k|\le k_2$. Omitted low centres satisfy $|s|>5.5c$, and omitted
+wave right centres satisfy $s>5.5c$ or $s<-4.5c$ up to null sets.
+Both inputs on all omitted pairs therefore have magnitude at least
+$k_0$, including the left wave input centred at $s-c$. Apply the
+estimate above to the full velocity restricted to $|k|\ge k_0$ on
+both sides. The resulting cost per sign is
+\[
+ b_*(k)B_k,\qquad b_*(k)=C_*\one_{\{|k|\ge k_0\}} .
+\]
+This acts on the full form $B_k$, including the cross terms between
+retained and discarded columns. For $|k|>k_2$ no other costs or test
+rows remain, and $P_k\le B_k/2$, $D_k\ge k^2 B_k$ suffice.
+
+\subsection{Omitted wall columns}
+For $|k|\le k_2$ split the velocity by stream indices into the
+retained part and the high part $i\ge N$. Write $B_{\rm h}$ for
+the squared velocity norm of the latter and $B_{\rm mid}$ for
+that of the stream indices $N-12\le i<N$. These are norms of
+partial sums. Orthogonality in the velocity norm is not required.
+
+A column $i\ge0$ has horizontal Legendre degrees $i+1,i+3$ and
+vertical degrees $i,i+2,i+4$ by integration. The extra mean column
+has degree at most two and no vertical component. Each test profile
+has wall degree at most nine. Thus the linear rows, even with a
+factor $y$ in transport, vanish on high columns. In~\eqref{eq:stress}
+the diagonal degree is at most eight and the off-diagonal degree at
+most nine. A column $i<N-12$ has horizontal degree at most $N-10$
+and vertical degree at most $N-9$. After multiplication its
+horizontal degree is at most $N$ and vertical degree at most $N-1$,
+orthogonal to every high column. Hence the two mixed stress terms
+need only the middle part opposite the high part.
+
+Apply the bilinear estimate on retained centres to the high--high
+and both mixed terms. After Cauchy--Schwarz in $y$ the total cost
+is at most
+\begin{equation}\label{eq:middle}
+ C_*(B_{\rm h}+2\sqrt{B_{\rm h}B_{\rm mid}})
+ \le d_*B_{\rm h}+\mu C_*B_{\rm mid},\qquad
+ \mu=7/20,\qquad d_*=(1+1/\mu)C_* .
+\end{equation}
+Only now split these squared norms into Fourier costs.
+
+For a high stream profile $f$, put
+\[
+ r_1=\frac1{(2N+3)(2N+7)},\qquad
+ r_2=\frac1{(2N+1)(2N+5)} .
+\]
+Then $\norm{f'}^2\le r_1\norm{f''}^2$ and
+$\norm{f}^2\le r_2\norm{f'}^2$. Indeed the primitive of a normalized
+Legendre column of degree $n$ on $I$ uses its neighbours with
+coefficients $\pm1/(2\sqrt{(2n+1)(2n+1\pm2)})$.
+At each output degree there are at most two contributions. Bounding
+the squared sum by twice the sum of squares charges at most
+$1/((2n-1)(2n+3))$ per input squared coefficient. Apply this first
+for $n\ge N+2$ and then for $n\ge N+1$.
+
+Set $\epsilon=1/100000$, $\eta=\nu-\epsilon$,
+$\rho=7/2000$. At $\nu=1/202$, hence throughout the range
+$1/202\le\nu\le1/177$, rational comparison gives
+\begin{equation}\label{eq:absorb}
+ \eta>d_*r_2,\qquad
+ \eta-r_1(d_*+r_2/(4\eta))>\rho,\qquad
+ \eta k_0^2>C_*+1/2 .
+\end{equation}
+For the high block this gives
+\begin{equation}\label{eq:high}
+ \eta D_k-P_k-(b_*(k)+d_*)B_k\ \ge\ \rho D_0 .
+\end{equation}
+Indeed $D_k=D_0+k^2\norm{f'}^2+k^2 B_k$. When $b_*=0$ use
+$\eta k^2 B_k$ for $d_* k^2\norm{f}^2$ and complete a square
+against $|P_k|\le |k|\sqrt{r_2}\norm{f'}^2$ with the remaining
+$\eta k^2\norm{f'}^2$. Otherwise $\eta k^2 B_k$ pays for
+$b_* B_k+P_k$ and $\eta k^2\norm{f'}^2$ pays for
+$d_* k^2\norm{f}^2$. This proves~\eqref{eq:high}.
+
+The signed cross block of $\eta D_k-P_k-b_* B_k$ reaches only the
+first four high columns by the Legendre degrees. Denote this block
+by $X_k$ and put
+\begin{equation}\label{eq:schur}
+ \mathcal S_k=X_k\operatorname{diag}_{N\le i<N+4}
+ ((2i+5)/\rho)X_k^* .
+\end{equation}
+Completing the square in~\eqref{eq:high} costs $\mathcal S_k$ on
+the retained columns. At zero the extra column has no high cross
+term. The cross block is computed separately at each viscosity
+endpoint.
+
+\section{The finite certificate and decay}\label{sec:certificate}
+Here we specify the remaining inequalities and their exact verification.
+All wave products in~\eqref{eq:L} are supported at positive frequency
+when evaluated by Plancherel. Use half of their real symmetric
+quadratic forms per sign. The two low squares already include both
+signs and have weight one. For example the form for $B\cdot L_A$
+uses $\tfrac12(b_1^\T a_1+a_1^\T b_1)$ for the real measurement
+row $b_1$ and derivative row $a_1$, before the wave weight. Write
+$\LL_{\nu,k}$ for this total form per sign. The rows are precisely
+those in~\eqref{eq:linear}. At zero only the low rows enter.
+
+\begin{proposition}\label{prop:finite}
+The supplied matrices obey~\eqref{eq:envewave} using~\eqref{eq:envelow}
+with the indicated orientations. For $0\le k\le k_2$,
+\begin{equation}\label{eq:compare}
+ \tau\left[\frac{w(k)^2}{2}
+ \Big(\frac e d B_k(f_a)+\frac d e B_k(f_b)\Big)
+ +\frac{w_0(k)^2}{de}B_k(f_m)\right]<\frac45 .
+\end{equation}
+For both $\nu=1/202$ and $\nu=1/177$ and throughout the same
+interval, the retained block satisfies
+\begin{equation}\label{eq:positive}
+ \big[\eta D_k-P_k-b_*(k)B_k\big]_{\rm low}
+ +\tau\LL_{\nu,k}-\mathcal S_k-\mu C_* B_{k,{\rm mid}}
+ -\tau\overline C(k)\succ0 .
+\end{equation}
+The middle form is restricted to the middle columns and padded by
+zeros. Both the clamped limit and the extra mean column are tested
+at $k=0$.
+\end{proposition}
+
+\begin{proof}[Computer-assisted proof]
+The archive supplies all integers and a verifier. Run
+\texttt{python -I -B replay.py} with \texttt{python-flint}~\cite{Flint}.
+We detail the arithmetic so that the proof can be reimplemented.
+
+\paragraph{Static input.}
+The file \texttt{costs.csv} gives the matrices in increasing cell
+order, then increasing subinterval order. Each subinterval gives
+$R_{ji}$ followed by $L_{ji}$. Each line gives
+one lower triangle, row by row including the diagonal, in units
+of $1/(4\cdot10^{13})$. The other triangle is supplied by symmetry.
+Thus there are $50$ narrow-window forms and $50$ wide-window forms.
+The verifier constructs the profile
+polynomials and all wall integrals by exact power arithmetic. In
+\texttt{windows.py} the sign in a stress entry can equivalently be
+computed by taking the real part of
+$\ii^{1+(b_0\bmod2)-(a_0\bmod2)-(i\bmod2)}$ for test column $i$.
+The signs from the two velocity components are included in combining
+the wall integrals. This constructs the blocks in~\eqref{eq:envelow}
+and~\eqref{eq:envewave}.
+
+\paragraph{Positivity test.}
+Scale a symmetric matrix by $10^{36}$ and take the floor entrywise
+to get $B$. The input triangles lift exactly, so adding such a
+triangle to a rounded entry incurs only one floor. With $n$ the
+matrix order, take
+$b=1+\lfloor\sqrt{\max(0,\max_i B_{ii})}\rfloor$.
+Reserve $n(b+1)I$ from $B$. On the remainder form an integer
+lower triangular factor column by column. Subtract the products
+of previous columns from the current column, calling the residual
+entries $r_{ij}$. Require $r_{jj}>0$, take
+$q=\lfloor\sqrt{r_{jj}}\rfloor<b$, and insert $q$ on the diagonal
+and $\lfloor r_{ij}/q\rfloor$ below. Updates in blocks of sixteen
+subtract the same integer products. After subtraction of the full
+Gram matrix each diagonal residual is nonnegative and every
+off-diagonal residual is in $[0,b)$. Restoring the reserve and the
+entrywise floor errors, each less than one, leaves a strictly
+diagonally dominant symmetric matrix with positive diagonal.
+This proves strict positivity of the original matrix. Failure of
+the test alone would be inconclusive.
+
+\paragraph{Full frequency intervals.}
+In \texttt{windows.py} the product of two cardinal polynomials has
+degree at most ten. The overlap lengths in~\eqref{eq:pull} are
+piecewise affine. All their corners as well as the filter corners
+are multiples of $c/5=3/4$: in units of $c$ the bin endpoints
+are $j+i/5-1/2$ and shifts are $\pm3/10$ or $\pm1/2$.
+The switch of $b_*$ is also on this grid and both closed one-sided
+pieces are tested. The cost has degree at most eleven on each
+piece. A weighted test row has degree at most three before
+multiplication by $B_k$ or $F_{\nu,k}$. Its derivative row has
+degree at most seven. The comparison has degree at most eight,
+as does the Schur correction. Thus degree fourteen suffices for
+all the final matrix polynomials.
+
+On each of the thirty closed intervals \texttt{spectrum.py} evaluates
+at $t=i/14$, $0\le i\le14$, in the local coordinate $t\in[0,1]$.
+It inverts the rational evaluation matrix of the Bernstein basis
+$\binom{14}i t^i(1-t)^{14-i}$, checking an extra identity at $7/17$.
+The degree bound proves exactness. Positive definite coefficient
+matrices suffice by convexity, with midpoint subdivision by repeated
+adjacent averaging if needed. This is a certificate between
+evaluation points. A separate test at zero uses the full $19$
+columns and adds $\eta/3$ on the extra diagonal before subtracting
+the cost. Table~\ref{tab:checks} records the successful tests.
+\end{proof}
+
+\begin{table}[tb]
+\centering
+\caption{Finite tests in the proof. Interval counts are after subdivision.
+Each final interval has fifteen Bernstein coefficient tests.}
+\label{tab:checks}
+\smallskip
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Inequality & Matrix order & Matrices or intervals\\
+\midrule
+Joint stresses, both endpoints &342&100\\
+Free mean at the two viscosities &19&2\\
+Dissipation at $1/202$ &18&50\\
+Dissipation at $1/177$ &18&30\\
+Comparison with energy &1&30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decay}]
+For $1/202\le\nu\le1/177$, the first estimate in~\eqref{eq:gradient}
+and Cauchy--Schwarz on each velocity observation give
+$\tau|W|\le\tau de\,\XX S/2\le(4/5)E$ by~\eqref{eq:compare}.
+The rows vanish beyond $k_2$. This proves
+\[
+ \tfrac1{10}\norm{u}_2^2\le V(u)\le\tfrac9{10}\norm{u}_2^2 .
+\]
+At the two viscosity endpoints combine~\eqref{eq:Wprime},
+\eqref{eq:Jensen}--\eqref{eq:pull} and the two tail estimates.
+After reserving $\epsilon D(u)$ from $-V'$, the remaining lower
+bound for $|k|\le k_2$ is exactly~\eqref{eq:positive} after the
+high-block square completion. For larger $|k|$,
+$\eta k^2>1/2+C_*$ suffices. Thus $V'\le-\epsilon D(u)$.
+For each $u\in\WW$, $\langle\NN_\nu(u),DV(u)\rangle$ is affine
+in viscosity before the estimates, and $V$ is the same at the
+two endpoints. This proves the same inequality between them.
+
+For $\nu\ge1/177$ we can instead take $V=E$. By
+Proposition~\ref{prop:orr},
+$V'\le-(1/177-1000/177214)D(u)$.
+In both cases the preceding comparison bounds hold and vertical
+Poincar\'e with $\pi^2>9.8$ gives
+\begin{equation}\label{eq:strict}
+ \langle\NN_\nu(u),DV(u)\rangle
+ \le-\lambda V(u)-\sigma D(u),\qquad
+ \lambda=1/9900,\quad \sigma=1/2000000 .
+\end{equation}
+For example $(\epsilon-\sigma)9.8>(9/10)\lambda$ in the corrected
+case and $(1/177-1000/177214-\sigma)9.8>\lambda/2$ in the energy
+case. Integrating and taking square roots proves~\eqref{eq:decay}.
+\end{proof}
+
+For use on the strip write $DV(u)=\cG(u)=u+\cZ(u)$ using the
+$L^2$ gradient. In addition to~\eqref{eq:strict} we have
+\begin{equation}\label{eq:obsbound}
+ \cZ(u)\in\WW,\qquad \norm{\cZ(u)}_{H^1}\le C\norm{u}_2,\qquad
+ \norm{\cZ(u)}_{W^{1,\infty}}\le C .
+\end{equation}
+The first bound follows from the adjoint mapping and bounded
+Hessian of $F$ with $DF(0)=0$. For the second, each adjoint
+multiplier and its spatial derivatives of order at most one
+are continuous compactly supported piecewise polynomials in
+frequency, with uniform bounds on each piece in $y$. Integrating
+twice by parts, including jumps of the first frequency derivative,
+bounds the kernels by $C/(1+x^2)$. Apply them to the bounded
+pointwise gradient of $F$. The continuity in this argument comes from the filters
+in~\eqref{eq:filters}. The sharp windows enter only the verification.
+
+\section{How many observations are necessary?}\label{sec:observations}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:count}]
+We proved the growth assertions in Section~\ref{sec:energy}. We now
+show why even a continuous functional must detect every strictly
+growing direction in a particular sense. Local positive definiteness
+means strict positivity at each nonzero state in a neighbourhood of
+zero. No uniform lower bound there is assumed.
+
+\paragraph{A reflection on the cylinder.}
+Write $\Phi_t$ for the nonlinear time map, $T_t$ for the linear
+time map and $S$ for the negative viscous Stokes generator.
+The lower order linear operator $C$ after solenoidal projection
+maps $\WW$ to $\HH$. On a fixed short interval the energy estimate
+for both flows bounds $\sup\norm{u}^2+\int D(u)$ by a constant
+times the squared initial norm, using $\HH$ norms. Duhamel and
+Cauchy--Schwarz therefore give
+$\norm{T_t-e^{tS}}_{\HH\to\HH}=O(\sqrt t)$.
+To bound the nonlinear remainder in $\HH$, observe that testing the difference from the linear solution by itself and
+absorbing its derivative costs at most a constant times
+$\int\norm{u}_4^4\le C_1\sup\norm{u}^2\int D(u)$.
+This gives $\norm{\Phi_t u(0)-T_t u(0)}=O(\norm{u(0)}^2)$.
+For each fixed $t>0$ both maps are compact on bounded sets.
+Indeed along a bounded sequence choose intermediate times in
+$[t/4,t/2]$ with uniformly bounded $\WW$ norms. Extract convergent
+times and strongly convergent intermediate states using compact
+embedding. Joint continuity of the flow gives convergence at $t$.
+
+For any $\Rey>0$ the strictly growing spectral subspace for the form
+has finite dimension $p=p(L,\Rey)$, since the mean has no growth,
+only finitely many frequencies contribute by~\eqref{eq:forms},
+and the operator in each frequency is compact. Its elements are
+smooth mean-free vectors in the Stokes domain by the clamped
+equation. If $n<p$ there is a real unit vector $v$ in that
+subspace annihilated by every probe. The reflection
+$Ju=u-2(u,v)v$ leaves energy, mean and all the probes unchanged.
+
+Fix small $t>0$ and put $T=T_t$. For $\mu\ge1$, $\mu I+T$ has
+a uniformly bounded inverse since $e^{tS}$ is positive self-adjoint
+and the operator difference tends to zero. At $\mu=1$ the inverse
+tends strongly to $I/2$ as $t\downarrow0$. Consider
+\[
+ f(\mu)=2(T(\mu I+T)^{-1}v,v).
+\]
+At one,
+\[
+ f(1)-1=((I+T)^{-1}(T-I)v,v)=\tfrac t2 Q_\nu(v)+o(t)>0.
+\]
+Here $(T_t-I)v/t\to(S+C)v$ by the generator identity, since the
+first-order perturbation is relatively bounded with relative bound
+zero by $\norm{Cw}\le C_2\norm{(-S)^{1/2}w}$.
+As $f(\mu)\to0$ at infinity, $f(\mu)=1$ for some $\mu>1$.
+Then $x=(\mu I+T)^{-1}v$ satisfies $JTx=-\mu x$.
+
+The compact map $K=J\Phi_t$ has derivative $L_0=JT$ of spectral
+radius $\rho_0>1$ at zero. We give the short argument that even
+without coercivity this contradicts monotonicity. Split the real
+space by the spectral projections of the compact operator $L_0$
+into the generalized eigenspaces $E_0$ of modulus $\rho_0$ and the
+invariant complement $F_0$, combining conjugate pairs. Choose
+\[
+ \max(1,r(L_0|_{F_0}))<b<a<\rho_0
+\]
+with $r$ the spectral radius. Use the maximum of the equivalent
+norms $\sup_{j\ge0}a^j\norm{L_{0,E}^{-j}e}$ and
+$\sup_{j\ge0}b^{-j}\norm{L_{0,F}^j f}$ on these summands.
+Finiteness follows from the spectral radius formula. On a sufficiently
+small ball the error from $L_0$ is bounded by $\delta$ times the
+new norm, with $a-\delta>\max(1,b+\delta)$. The cone
+$\norm{f}_{F_0}\le\norm{e}_{E_0}$ maps into itself and expands
+by at least $a-\delta$. Nonzero initial states in $E_0$ tending
+to zero must exit a fixed small ball. Choose it so all solution
+segments from its closure and the reflected endpoints stay strictly
+inside the neighbourhood of positivity and monotonicity.
+The first exits have a convergent subsequence by compactness, with
+nonzero limit. Yet the functional at each exit is at most its
+initial value because reflection preserves it. Continuity gives a
+contradiction. This uses the reflected iteration only to test the
+functional.
+
+\paragraph{Counting at large Reynolds number.}
+For a positive horizontal frequency $a$, enlarge the clamped wall
+space to periodic $H^2$ on the unit interval. The original space
+has complex codimension two, imposing zero common trace and derivative.
+In the periodic comparison the form is diagonal with entries
+$ab-\nu(a^2+b^2)^2$ at $b=2\pi m$, $m\in\mathbb Z$.
+Consequently the complex index loses at most two from the number
+of positive entries in each active column. The region
+\[
+ a,b>0,\qquad (a^2+b^2)^2<\Rey\,ab
+\]
+has area $\Rey/4$ by polar integration, and either coordinate is
+bounded by $M_*=\sqrt{3\sqrt3\,\Rey/16}$ by maximizing
+$t/(1+t^2)^2$. Each horizontal and vertical section is an interval.
+For spacings $h=2\pi/L$, $g=2\pi$, replacing vertical section
+counts by lengths divided by $g$ costs at most $M_*/h$ in total.
+Integrating horizontal section counts and making the analogous
+replacement costs at most $M_*/g$. The count therefore differs
+from $L\Rey/(16\pi^2)$ by at most $M_*(1/h+1/g)$.
+Subtract at most $2M_*/h$ for clamping and double for real
+dimension to obtain the stated asymptotic.
+
+\paragraph{The strip.}
+Let $\Pi$ denote the finite list of probes, removing dependent
+ones, and $V_0$ the proposed functional. Let $R_0$ be a linear right
+inverse of $\Pi$ and $v$ a unit vector in its kernel. Define
+$g(e)=V_0(\sqrt{2e}\,v)$ for small $e\ge0$. Translations $\tau_h u$
+converge weakly to zero in $\HH$ as $h\to\infty$ by compact
+approximation, so $b=\Pi\tau_h u\to0$. If $E(u)=e>0$ is small,
+the state
+\[
+ R_0 b+\left(-(R_0b,v)+\sqrt{(R_0b,v)^2+2e-\norm{R_0b}^2}\right)v
+\]
+has the same energy and observations as $\tau_hu$ for large $h$.
+It tends strongly to $\sqrt{2e}\,v$. Hence
+$V_0(\tau_hu)\to g(e)$ by continuity, without assuming continuity
+of a formula on the observation values.
+
+Scale the growing packet from Section~\ref{sec:energy} to every
+sufficiently small positive energy $e$. Translate its entire short
+solution segment and pass to the limit in monotonicity. By energy
+continuity and the positive right derivative, $g(e')\le g(e)$ on
+a right interval $[e,e+\delta_e]$ of positive length. This makes
+$g$ nonincreasing throughout a punctured interval. Indeed starting at any
+$a>0$ there, the supremum up to which $g\le g(a)$ holds belongs
+to the set by continuity and extends to the right unless already
+at the endpoint. Sending $a\downarrow0$ contradicts strict positivity.
+\end{proof}
+
+\appendix
+\section{From a finite-energy inequality to uniformly local decay}
+\label{sec:appendix}
+We prove Theorem~\ref{thm:local}. The only certificate inputs in
+this appendix are the comparison
+$\norm{v}^2/10\le V(v)\le 9\norm{v}^2/10$,
+\eqref{eq:strict} and~\eqref{eq:obsbound} on the whole strip.
+Unmarked norms are strip $L^2$ norms. Constants can depend on $\nu$
+and the fixed functional. All cutoff estimates are uniform in
+translation. Throughout, the perturbation flux is zero.
+
+\subsection{Localizing without testing the pressure}
+Let $\cB u=\psi=-\int_{-1/2}^y u_1(x,r)\dd r$ and put
+$\cC_\chi u=\gradp(\chi\psi)$ for a smooth compact horizontal cutoff.
+These operations are local in $x$ and
+$\cC_\chi\cC_\theta u=\cC_{\chi\theta}u$. The stream has both wall
+traces zero by the flux condition. It is clamped for a wall-zero
+velocity in $H^1$ locally. For $v=\cC_\chi u$ and $g=\gradp h\in\WW$,
+$h=\cB g$, the exact identity in time distributions is
+\begin{equation}\label{eq:join}
+ (v_t,g)=\langle u_t,\cC_\chi g\rangle+
+ \int_\Omega\psi_t(2\chi'h_x+\chi''h).
+\end{equation}
+Subtract the two gradient pairings and integrate the $x$ derivative
+off $\psi_t$. The compact weak equation applies to $\cC_\chi g$ by
+the stream approximation in Section~\ref{sec:weak}. We first justify
+the time regularity needed for the second term.
+
+Use the positive Stokes operator $\cA$ of the closed form $D$ on
+$\WW\subset\HH$, so $\cA\ge\pi^2$ and
+$D(\cA^{1/2})=\WW$. To allow for a mismatch of wall traces, we use
+\begin{equation}\label{eq:fractional}
+ \norm{g}_{8/3}\le C\norm{\cA^{1/8}g},\qquad
+ \norm{\cA^{3/16}\cB^* f}\le C\norm{f}.
+\end{equation}
+The first follows by Hilbert scale interpolation of the zero
+extension on $\HH$ and $\WW$ into $L^2$ and $H^1$, followed by
+the planar Sobolev embedding of order $1/4$. For the second,
+$\cB^* f=\gradp z$ where $z=(-\Delta_D)^{-1}f$ by the zero-trace
+stream identity. The scalar Dirichlet inverse maps $L^2$ to $H^2$
+by horizontal Fourier transform and vertical sines. Cut $z$ off
+to zero in wall layers of thickness $h_0$ using derivatives bounded
+by $C/h_0,C/h_0^2$. The rotated gradient $g_{h_0}$ of the result
+lies in $\WW$ and
+\[
+ \norm{\gradp z-g_{h_0}}\le C h_0^{1/2}\norm{f},\qquad
+ \norm{\cA^{1/2}g_{h_0}}\le C h_0^{-1/2}\norm{f}.
+\]
+Indeed $\nabla z$ is bounded in $L^\infty_yL^2_x$ by one-dimensional
+Sobolev embedding, and $\norm{z(\cdot,y)}_{L^2_x}\le
+ C\,{\rm dist}(y,\partial I)\norm{f}$. For $l\ge16$ take
+$h_0=l^{-1/2}$. The spectral projection of $\gradp z$ on
+$\cA\ge l$ has norm at most $C l^{-1/4}\norm{f}$. Summing dyadic
+squares proves the second bound since $3/16<1/4$.
+By duality $\norm{\cB w}\le C\norm{\cA^{-3/16}w}$ on this
+negative space.
+
+\subsection{A time estimate with spatial summation}\label{sec:summation}
+On a time interval $J$ of length at most one define
+\[
+ M_r=\sup_z\left(\norm{u}_{L^\infty(J;L^2(C_r(z)))}+
+                  \norm{u}_{L^2(J;H^1(C_r(z)))}\right).
+\]
+For $a\ge1$, $M_{ar}\le C_a M_r$ by covering. Let $U$ bound
+$\norm{u(t)}_b$ essentially on the finite slab under consideration.
+Up to the continuity proof, one may take the essential supremum
+using countably many rational centres. By~\eqref{eq:class} this is
+finite. Split the spatial strip into columns $P_j$ of fixed large
+integer width $d_0$. For each $j$ choose $\chi$ one on $P_j$,
+supported in the three columns about it, with derivatives through
+order three bounded by $C_i d_0^{-i}$. On a time slice set
+\[
+ z_j=\norm{\psi_t}_{L^2(P_j)},\quad
+ b_j=\norm{u}_{H^1(P_j)},\quad
+ n_j=\norm{u\cdot\nabla u}_{L^{8/5}(P_j)} .
+\]
+Initially use time convolution of the weak equation on a trimmed
+interval. Smooth $u$ and the nonlinear forcing separately in time
+and take the corresponding norms, writing $a_j$ for the $L^2(P_j)$
+norm of the smoothed starting velocity.
+
+By~\eqref{eq:join}, $v_t+\nu\cA v=f$ in solenoidal duality, with
+\begin{equation}\label{eq:forcing}
+ \norm{\cA^{-1/8}f}\le C[S(b+n+d_0^{-1}z)]_j,
+ \qquad (Sx)_j=x_{j-1}+x_j+x_{j+1}.
+\end{equation}
+For convection use $\norm{\cC_\chi g}_{8/3}\le
+ C\norm{\cA^{1/8}g}$ by~\eqref{eq:fractional} and the primitive
+bound. The viscous error compares
+$(\nabla\cC_\chi u,\nabla g)$ with $(\nabla u,\nabla\cC_\chi g)$.
+The factors $\chi\nabla u$ against $\nabla g$ cancel. In the
+remaining terms use
+\[
+ \partial_j(\cC_\chi u)_i-\chi\partial_j u_i
+ =\delta_{j1}\chi'u_i+\delta_{i2}
+ (\chi'\partial_j\psi+\delta_{j1}\chi''\psi).
+\]
+Moving a remaining derivative off $g$ costs at most
+$C d_0^{-1}(Sb)_j\norm{g}$ since $g$ vanishes at the walls.
+The last term in~\eqref{eq:join} costs at most
+$C d_0^{-1}(Sz)_j\norm{g}$. These constants are independent of
+$d_0$. The identity after smoothing is an ordinary variational
+equation, so the semigroup formula follows by spectral projection.
+
+Let $r$ denote elapsed time from the interval start, and let
+$K$ denote time convolution on $[0,1]$ with
+$\delta_0+r^{-15/16}\dd r$. Its mass is $17$.
+The spectral bound
+$\norm{\cA^\alpha e^{-\nu\cA r}}\le C_\alpha r^{-\alpha}$
+for nonnegative $\alpha$ gives the componentwise inequality
+\begin{equation}\label{eq:convolution}
+ z\le C S\big[r^{-13/16}a+K(b+n)\big]+(C/d_0)S Kz .
+\end{equation}
+Indeed $\cB v_t=\chi\psi_t$ is bounded in $L^2$ by the
+$\cA^{-3/16}$ norm of $v_t$, hence by
+$C(\norm{\cA^{13/16}v}+\norm{\cA^{-1/8}f})$.
+The forced semigroup term has exponent $13/16+1/8=15/16$,
+and the initial term has exponent $13/16$.
+
+For any block length $N_0\ge1$ use the two norms
+\[
+ \norm{x}_{X_p}=\sup_{\mathcal I}
+ \norm{(x_j)_{j\in\mathcal I}}_{L^{8/7}(J;\ell^p)},\qquad
+ p=2,\ 8/7 ,
+\]
+where $\mathcal I$ ranges over $N_0$ consecutive columns. Each shift
+is an isometry and time convolution costs at most $17$. Fix $d_0$
+so large that the last operator in~\eqref{eq:convolution} has norm
+less than $1/2$ in both spaces for every $N_0$.
+The initial kernel belongs to $L^{8/7}$ since
+$(13/16)(8/7)<1$. For the nonlinear term the two-dimensional
+interpolation inequality on a unit column gives
+\[
+ \norm{u\cdot\nabla u}_{8/5}\le\norm{u}_8\norm{\nabla u}_2
+ \le C\norm{u}_2^{1/4}\norm{\nabla u}_2^{7/4}.
+\]
+Use a bounded extension and vertical Poincar\'e. Summing first
+over unit columns in a $P_j$ uses $(7/4)(8/5)>2$. Raising the
+result to $8/7$ gives
+$n_j^{8/7}\le C U^{2/7}\norm{\nabla u}_{L^2(P_j)}^2$
+for the original forcing. Time convolution preserves the resulting
+integrated bound on the trimmed interval.
+
+For $N_0=1$, the smoothed $z$ has finite norm by~\eqref{eq:class}
+for every smoothing radius. Thus~\eqref{eq:convolution} gives a
+uniform $L^{8/7}_t L^2(P_j)$ bound for $\psi_t$. Use the original
+full interval norms on the right, pass weakly on compact interior
+intervals and exhaust $J$. This proves the bound for the actual
+distributional derivative, uniformly in $j$. The argument works
+also for differences with the difference forcing.
+
+In particular~\eqref{eq:join} now gives
+$v_t\in L^2(J;\WW')+L^{8/7}(J;\HH)$ for every fixed compact
+cutoff. Here use divergence form and the local space-time $L^4$
+bound for convection. Hence $v\in C(\overline J;\HH)$, with the
+usual kinetic norm identity. In detail, first use continuity in
+$\WW'$ and reflect in the time endpoints. Time smoothings converge
+in $L^2_t\WW$ and $L^8_t\HH$, their derivatives in the displayed
+sum space. Applying the squared norm identity to differences from
+a time controlled by their $L^2_t\HH$ mean proves uniform Cauchy
+convergence in $\HH$. The correction obeys the same chain rule
+because the filters act on $\WW'$ and the observed fields are
+absolutely continuous in $L^2_x$. Taking cutoffs equal to one on
+arbitrary bounded boxes proves local continuity.
+
+To identify the initial value let $w$ be its difference from the
+datum. By local continuity from admissible times $w$ has uniformly
+bounded local energy, zero flux and the extended divergence
+condition. Compact solenoidal tests show $\cB w$ is harmonic, by
+testing against $\gradp\varphi$. Both wall traces vanish. Use
+$\theta_R^2\cB w$ as scalar test by density, with $\theta_R=1$
+on $C_R(0)$, supported on $C_{2R}(0)$ and
+$|\theta_R'|\le C/R$. Then
+\[
+ \int_{C_R(0)}|w|^2\le 4\int |\theta'_R\cB w|^2=O(1/R).
+\]
+Thus $w=0$. This rules out any undetected harmonic gradient.
+
+Now apply~\eqref{eq:convolution} directly with the actual initial
+values on $J$. Duhamel is justified by~\eqref{eq:forcing} and the
+established time bound. For each finite $N_0$, $z$ has both norms
+finite. Iterate the positive operator in~\eqref{eq:convolution},
+splitting the contributions from $(a,b)$ and $n$ and letting the
+remainder tend to zero. This gives $z\le z^0+z^1$ with
+\begin{equation}\label{eq:split}
+ \norm{z^0}_{X_2}\le C M_{N_0d_0},\qquad
+ \norm{z^1}_{X_{8/7}}\le C U^{1/4}M_{N_0d_0}^{7/4}.
+\end{equation}
+The first estimate uses the same time power on all initial values
+and $L^2$ in time for $b$. The second sums $n_j^{8/7}$ before time
+integration. All spatial suprema in these bounds are taken after
+time integration.
+
+\subsection{Averaging the cutoff position}
+Fix a finite slab $[0,T]$ and $U=\sup_{[0,T]}\norm{u(t)}_b$.
+For $R\ge d_0$, choose a centre $z_*$, a radius
+$\ell\in[R,2R]$ and a transition width $h=\delta R\ge1$ with
+$0<\delta<1$. Let $\chi$ equal one on $C_\ell(z_*)$ and taper
+smoothly to zero on the adjacent two strips $S_\ell$ of width $h$.
+Use derivative bounds $C_j h^{-j}$ through order three.
+Write $B=C_{3R}(z_*)$, $v=\cC_\chi u$,
+$g=\cG(v)=v+\cZ(v)$ and $g_j=\norm{g}_{L^2(P_j)}$.
+By~\eqref{eq:strict} and~\eqref{eq:join},
+\begin{equation}\label{eq:local}
+ \frac{\dd}{\dd t}V(v)+\lambda V(v)+\sigma D(v)
+ \le C\int_{S_\ell}|u|^2+\frac C h
+ \left[(1+U)\norm{\nabla u}_{L^2(B)}^2+
+ \sum_{P_j\cap B\ne\varnothing}z_j g_j\right].
+\end{equation}
+We give the commutator estimates. The stream term follows from
+\eqref{eq:join} since the primitive acts on each column. The
+linear differences cost $C h^{-1}\norm{\nabla u}_{L^2(B)}^2$
+by the product rule, vertical Poincar\'e and~\eqref{eq:obsbound}.
+For kinetic convection the full $v$ term vanishes. Since
+$\cC_\chi v=\cC_{\chi^2}u$ and $u\cdot\nabla\psi=0$,
+\[
+ (u\cdot\nabla u,\cC_{\chi^2}u)
+ =-\int\chi\chi'u_1|u|^2-\int(\chi^2)''\psi u_1u_2 .
+\]
+Both terms are bounded by $C h^{-1}\int_B |u|^3$ using vertical
+integration. On unit to double-unit columns interpolation and
+Poincar\'e give $\int_B|u|^3\le C U\norm{\nabla u}_{L^2(B)}^2$.
+For the correction, compare $\nabla\cC_\chi\cZ(v)$ against
+$u\otimes u$ with $\nabla\cZ(v)$ against $v\otimes v$. They agree
+off the strips after pairing. On the strips the bounded derivatives
+in~\eqref{eq:obsbound} and vertical integration of $|\psi|^2$
+give the first term of~\eqref{eq:local}. In particular no spatial
+support assumption on $\cZ(v)$ is required.
+
+For any $J$ of length at most one take $N_0=\lceil6R/d_0\rceil+1$.
+This covers all the columns meeting $B$ up to null edges, and
+$M_{N_0d_0}\le C M_{3R}$. We have
+\[
+ \sup_t\norm{(g_j)}_{\ell^2}\le C M_{3R},\qquad
+ \sup_{j,t}g_j\le C_{d_0}(1+U)
+\]
+on $J$ by the global and uniform bounds in~\eqref{eq:obsbound}.
+Consequently
+$\norm{(g_j)}_{L^8(J;\ell^8)}
+ \le C(1+U)^{3/4}M_{3R}^{1/4}$ by bounding six powers by the
+supremum. Pair $z^0$ by spatial Cauchy--Schwarz and time H\"older,
+and $z^1$ by H\"older in both variables. By~\eqref{eq:split},
+\begin{equation}\label{eq:prod}
+ \int_J\sum_{P_j\cap B\ne\varnothing} z_jg_j\dd t
+ \le C(1+U)M_{3R}^2 .
+\end{equation}
+
+Average~\eqref{eq:local} uniformly in $\ell$. For each $x$ the
+fraction of radii placing $x$ in a transition strip is at most
+$\delta$. The first term on the right therefore costs at most
+$C\delta\norm{u}_{L^2(B)}^2$. Put $\beta=1/10000<\lambda$ and
+\[
+ \cM^2=\sup_{z_*,\,0\le t\le T}e^{\beta t}
+ \left(\norm{u(t)}_{L^2(C_R(z_*))}^2+
+ \int_{\max(0,t-1)}^t\norm{\nabla u(r)}_{L^2(C_R(z_*))}^2\dd r\right).
+\]
+This is finite by covering. On a last unit interval ending at $t$,
+$M_{3R}\le C e^{-\beta t/2}\cM$. Integrate the averaged inequality
+against $e^{-\lambda(t-r)}$ back to zero, splitting the past into
+unit intervals ending at $t,t-1,\ldots$ with the oldest truncated.
+The geometric series converges by $\beta<\lambda$. On $C_R(z_*)$
+each $v$ equals $u$, so the left controls both terms defining
+$\cM^2$. The initial cost is bounded by $C R\norm{u(0)}_b^2$.
+Using~\eqref{eq:prod} gives
+\[
+ \cM^2\le C R U_0^2+
+ C\left(\delta+\frac{1+U}{\delta R}\right)\cM^2,\qquad
+ U_0=\norm{u(0)}_b .
+\]
+The constants are independent of $T,U,\delta,R$.
+Choose $\delta$ small and then $R=C_0(1+U)$ with $C_0$ large.
+Absorption yields $U^2\le\cM^2\le C(1+U)U_0^2$. Solving the
+quadratic and substituting back gives
+$\cM^2\le C(U_0+U_0^2)^2$. This proves~\eqref{eq:uloc} after
+time translation, and also gives a uniform unit-slab dissipation
+bound locally.
+
+\subsection{Existence, uniqueness and the ancient case}
+Approximate the datum by $\cC_{\chi_n}u_0$ with compact cutoffs
+equal to one on $C_n(0)$ and derivatives bounded uniformly. These
+finite-energy data agree locally with the original datum eventually
+and have uniformly bounded initial $b$ norm. Apply the estimate just
+proved to their finite-energy solutions. On bounded boxes the velocity
+and dissipation bounds are uniform, as is the fixed-column bound for
+$\psi_t$. By~\eqref{eq:join}, for each fixed compact cutoff
+$\partial_t\cC_\chi u$ is bounded in $L^{8/7}_t\WW'$.
+The compactness argument of Section~\ref{sec:weak} now gives local
+strong $L^2$ convergence of a subsequence. The limit satisfies the
+weak equation including its initial term, has the wall and flux
+conditions and retains~\eqref{eq:class} by lower semicontinuity.
+A diagonal exhaustion gives a global solution. The time and initial
+trace arguments above apply to the limit.
+
+For uniqueness let $w=u-u^*$ vanish at the start of $J$ and use a
+fixed large radius $r_0\ge 2d_0$. Write $M$ for $M_{r_0}$ of $w$.
+Constants in this paragraph may depend on $r_0$ and the two bounds
+in~\eqref{eq:class} on a common finite time slab. On any doubled
+box the difference forcing
+$w\cdot\nabla u+u^*\cdot\nabla w$ has
+$L^{8/7}_tL^{8/5}$ norm at most $CM$.
+Indeed each first factor has $L^{8/3}_t L^8$ norm bounded by its
+local energy norm by the preceding planar interpolation inequality.
+The fixed-column time estimate thus bounds
+$(\cB w)_t$ in $L^{8/7}_tL^2$ there by $CM$.
+
+Take $\chi$ equal to one on the given box and supported in its
+double, with fixed derivative bounds. Test~\eqref{eq:join} for the
+difference with $g=v=\cC_\chi w$. The time defect costs
+$C|J|^{1/8}M^2$ on integration. The viscous commutator and lower
+order linear terms cost $C|J|^{1/2}M^2$ as in~\eqref{eq:forcing}.
+In the nonlinear pairing with $\cC_{\chi^2}w$, the term involving
+$(\chi^2)'\cB w$ costs $C|J|^{1/8}M^2$ by the difference forcing
+estimate and the local $H^1$ bound on $\cB w$ by $\norm{w}_2$.
+The transport $u^*\cdot\nabla w$ against $\chi^2w$ costs
+$C|J|^{1/2}M^2$ by integration by parts and
+$\norm{w}_4^2\le C\norm{w}_2\norm{\nabla w}_2$ locally.
+In the remaining product $\chi^2 w\otimes w$ against $\nabla u$
+replace $\chi w$ by $v$. Each error has a factor $\chi'\cB w$
+bounded in $L^\infty_tL^4$ by $CM$, and the other factor is
+bounded in $L^4_tL^4$ by $CM$. Thus the errors cost at most
+$C|J|^{1/4}M^2$. The main product costs, at each time,
+\[
+ \tfrac{\nu}{2}\norm{\nabla v}^2+
+ C_\nu\norm{\nabla u}_{L^2(C_{2r_0})}^2\norm{v}^2 .
+\]
+Apply Gronwall on the fixed box before taking the supremum. Its
+exponent is uniformly bounded over boxes and subintervals by
+\eqref{eq:class}. We obtain $M^2\le C |J|^{1/8} M^2$, hence
+uniqueness on sufficiently short intervals and by iteration on the
+slab. Finally apply~\eqref{eq:uloc} at any fixed time of an ancient
+solution and send the starting time to $-\infty$. This proves
+Theorem~\ref{thm:local}.\hfill$\square$
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{Orr}
+W.~McF. Orr, \emph{The stability or instability of the steady motions of a perfect liquid and of a viscous liquid. Part II: A viscous liquid}, Proc. R. Irish Acad. A \textbf{27} (1907), \href{https://www.jstor.org/stable/20490591}{69--138}.
+\bibitem{GC}
+P.~J. Goulart and S. Chernyshenko,
+\emph{Global stability analysis of fluid flows using sum-of-squares},
+Physica D \textbf{241} (2012), \href{https://doi.org/10.1016/j.physd.2011.12.008}{692--704}.
+\href{https://arxiv.org/abs/1101.1043}{arXiv:1101.1043}.
+\bibitem{F18}
+F. Fuentes, \emph{Global stability of 2D plane Couette flow beyond the energy stability limit},
+\href{https://gfd.whoi.edu/wp-content/uploads/sites/18/2021/11/4-Fuentes_Final_Final.pdf}{Woods Hole Geophysical Fluid Dynamics Program, 2017}, report dated January 2018.
+\bibitem{FGC}
+F. Fuentes, D. Goluskin and S. Chernyshenko, \emph{Global stability of fluid flows despite transient growth of energy}, Phys. Rev. Lett. \textbf{128} (2022), \href{https://doi.org/10.1103/PhysRevLett.128.204502}{204502}. \href{https://arxiv.org/abs/1911.09079}{arXiv:1911.09079}.
+\bibitem{DCG}
+D. Darrow, E. Carlson and D. Goluskin, \emph{Quartic Lyapunov functions for global fluid stability}, J. Fluid Mech. \textbf{1049} (2026), \href{https://doi.org/10.1017/jfm.2026.12417}{A10}.
+\bibitem{Zhang}
+A. Zhang, \emph{A computer-assisted proof of global stability of two-dimensional plane Couette flow beyond the energy method} (2026). \href{https://doi.org/10.5281/zenodo.24031059}{Zenodo 24031059}.
+\bibitem{Open}
+rongou, proposed bound for the global stability Reynolds number of two-dimensional plane Couette flow, \href{https://github.com/lefttosolve2/open-math-agents/pull/297779}{Left to Solve submission 297779}, 15 December 2026.
+\bibitem{Fixed}
+D. Richards-Smith, \emph{Proof that 2D Navier--Stokes channel flows calm down up to Reynolds 190 and 212 at fixed channel lengths}, companion manuscript (2026).
+\bibitem{CLM}
+Q. Chen, Z. Li and C. Miao, \emph{Quantitative stability for the 2D Couette flow on the infinite channel with non-slip boundary condition}, J. Lond. Math. Soc. \textbf{113} (2026), \href{https://doi.org/10.1112/jlms.70440}{e70440}. \href{https://arxiv.org/abs/2510.18376}{arXiv:2510.18376}.
+\bibitem{Z}
+S. Zelik, \emph{Spatially nondecaying solutions of the 2D Navier--Stokes equation in a strip}, Glasg. Math. J. \textbf{49} (2007), \href{https://doi.org/10.1017/S0017089507003849}{525--588}.
+\bibitem{AZ}
+P. Anthony and S. Zelik, \emph{Infinite-energy solutions for the Navier--Stokes equations in a strip revisited}, Commun. Pure Appl. Anal. \textbf{13} (2014), \href{https://doi.org/10.3934/cpaa.2014.13.1361}{1361--1393}. \href{https://arxiv.org/abs/1311.3128}{arXiv:1311.3128}.
+\bibitem{Temam}
+R. Temam, \emph{Navier--Stokes Equations. Theory and Numerical Analysis}, AMS Chelsea Publishing, 2001.
+\bibitem{Flint}
+The FLINT team, \emph{FLINT: Fast Library for Number Theory},
+\href{https://flintlib.org/}{flintlib.org}. Python bindings
+\href{https://pypi.org/project/python-flint/0.9.0/}{python-flint 0.9.0}.
+\end{thebibliography}
+\end{document}
+
